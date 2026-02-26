@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профессиональная дезинсекция и дератизация | DEZ-ONE</title>
+    <meta name="description" content="Уничтожение тараканов, клопов, грызунов. Гарантия 1 год. Работаем 24/7. Бесплатный выезд и осмотр.">
+    <link rel="stylesheet" href="css/style.css?v=2.0">
+    <link rel="stylesheet" href="css/responsive.css?v=2.0">
+    <link rel="stylesheet" href="css/animations.css?v=2.0">
+    <link rel="stylesheet" href="css/web-background.css?v=2.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* ===== ДОПОЛНИТЕЛЬНЫЕ СТИЛИ ДЛЯ ГЛАВНОЙ СТРАНИЦЫ ===== */
+        /* ИСПРАВЛЕНИЕ ЦВЕТА ТЕКСТА В КАЛЬКУЛЯТОРЕ */
+        #calculator .section-subtitle {
+            color: #000000 !important; /* Черный цвет для подзаголовка "Рассчитайте примерную стоимость..." */
+        }
+
+        #calculator .result-note {
+            color: #ffffff !important; /* Белый цвет для сноски "*Точную стоимость уточнит специалист..." */
+        }
+
+        /* Убедимся, что остальной текст в калькуляторе читабелен */
+        #calculator .result-label,
+        #calculator .result-price,
+        #calculator .result-savings,
+        #calculator .savings-amount {
+            color: #ffffff !important;
+        }
+
+        /* Белый цвет для иконок и текста в информационном блоке калькулятора */
+        #calculator .calculator__info .info-title,
+        #calculator .calculator__info .info-list li,
+        #calculator .calculator__info .tip-content {
+            color: #ffffff !important;
+        }
+
+        #calculator .calculator__info .tip-icon i {
+            color: var(--secondary) !important;
+        }
+
+        /* Стили для блока "Политика конфиденциальности, Клиентское соглашение, Пользовательское соглашение" */
+        .footer__bottom {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .footer__bottom > div {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 10px;
+        }
+
+        .footer__bottom a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 0.95rem;
+        }
+
+        .footer__bottom a:hover {
+            color: var(--secondary);
+            text-decoration: underline;
+        }
+
+        /* Улучшение контраста для модальных окон */
+        .modal__content {
+            color: var(--text-dark);
+        }
+
+        .modal__content h4 {
+            color: var(--primary);
+        }
+
+        /* Стили для ссылок в чекбоксе памятки и в уведомлении о согласии */
+        .checkbox-text a,
+        .form-note a {
+            color: var(--primary);
+            text-decoration: underline;
+            cursor: pointer;
+        }
+        .checkbox-text a:hover,
+        .form-note a:hover {
+            color: var(--primary-dark);
+        }
+
+        /* Стиль для кликабельной ссылки в форме */
+        .consent-link {
+            color: var(--primary);
+            text-decoration: underline;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 0;
+            font-size: inherit;
+            font-family: inherit;
+        }
+        .consent-link:hover {
+            color: var(--primary-dark);
+        }
+
+        /* Убираем раздел "Наши работы" */
+        .gallery-section {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Анимированный фон с паутинкой -->
+    <div class="web-background">
+        <div class="web-line web-1"></div>
+        <div class="web-line web-2"></div>
+        <div class="web-line web-3"></div>
+        <div class="web-line web-4"></div>
+        <div class="web-line web-5"></div>
+        <div class="web-line web-6"></div>
+        <div class="web-line web-7"></div>
+        <div class="web-line web-8"></div>
+        <div class="web-line web-9"></div>
+        <div class="web-line web-10"></div>
+
+        <div class="web-grid"></div>
+
+        <div class="spider spider-1"></div>
+        <div class="spider spider-2"></div>
+        <div class="spider spider-3"></div>
+        <div class="spider spider-4"></div>
+        <div class="spider spider-5"></div>
+
+        <div class="web-drop drop-1"></div>
+        <div class="web-drop drop-2"></div>
+        <div class="web-drop drop-3"></div>
+        <div class="web-drop drop-4"></div>
+        <div class="web-drop drop-5"></div>
+    </div>
+
+    <!-- Анимированный фон сайта -->
+    <div class="site-background">
+        <div class="bg-particle p1"></div>
+        <div class="bg-particle p2"></div>
+        <div class="bg-particle p3"></div>
+        <div class="bg-particle p4"></div>
+        <div class="bg-particle p5"></div>
+        <div class="bg-particle p6"></div>
+        <div class="bg-particle p7"></div>
+        <div class="bg-particle p8"></div>
+        <div class="bg-particle p9"></div>
+        <div class="bg-particle p10"></div>
+        <div class="bg-shine"></div>
+    </div>
+
+    <!-- Прелоадер с анимацией логотипа -->
+    <div class="preloader">
+        <div class="preloader-bg">
+            <div class="preloader-dust d1"></div>
+            <div class="preloader-dust d2"></div>
+            <div class="preloader-dust d3"></div>
+            <div class="preloader-dust d4"></div>
+            <div class="preloader-dust d5"></div>
+        </div>
+
+        <div class="preloader-content">
+            <div class="preloader-logo">
+                <span class="logo-dez">DEZ</span><span class="logo-on">-ONE</span>
+            </div>
+            <div class="preloader-slogan" style="display: none;">Защита и уют вашего дома</div>
+            <div class="preloader-progress">
+                <div class="preloader-bar"></div>
+            </div>
+            <div class="preloader-text" style="color: white; margin-top: 20px; font-size: 1.2rem; opacity: 0.9; font-weight: 500;">Защита и уют вашего дома</div>
+        </div>
+    </div>
+
+    <!-- Шапка сайта с центрированным меню (ДОБАВЛЕН ПУНКТ "ОРГАНИЗАЦИЯМ") -->
+    <header class="header">
+        <div class="container header__container">
+            <a href="index.html" class="logo">
+                <span class="logo__primary">DEZ</span><span class="logo__secondary">-ONE</span>
+            </a>
+
+            <button class="nav__toggle" aria-label="Открыть меню">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="nav">
+                <ul class="nav__list">
+                    <li><a href="index.html" class="active">Главная</a></li>
+                    <li><a href="services.html">Услуги и цены</a></li>
+                    <li><a href="organizations.html">Организациям</a></li>
+                    <li><a href="client-memo.html">Памятка клиенту</a></li>
+                    <li><a href="#process">Как работаем</a></li>
+                    <li><a href="#calculator">Калькулятор</a></li>
+                    <li><a href="#reviews">Отзывы</a></li>
+                    <li><a href="blog.html">Статьи</a></li>
+                    <li><a href="#contacts">Контакты</a></li>
+                </ul>
+            </nav>
+
+            <div class="header__contacts">
+                <a href="tel:+79138572271" class="phone">8-913-857-22-71</a>
+                <p class="work-hours">Круглосуточно</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Главный экран с параллакс эффектом -->
+    <section class="hero">
+        <div class="hero-bg">
+            <div class="hero-bg-layer hero-bg-1" data-speed="0.1"></div>
+            <div class="hero-bg-layer hero-bg-2" data-speed="0.3"></div>
+            <div class="hero-bg-layer hero-bg-3" data-speed="0.5"></div>
+        </div>
+
+        <div class="floating-elements">
+            <div class="floating-element fe-1" style="top: 15%; left: 5%">🪳</div>
+            <div class="floating-element fe-2" style="top: 25%; right: 10%">🐭</div>
+            <div class="floating-element fe-3" style="bottom: 20%; left: 15%">🦠</div>
+            <div class="floating-element fe-4" style="bottom: 30%; right: 5%">🛡️</div>
+            <div class="floating-element fe-5" style="top: 40%; left: 20%">🐝</div>
+            <div class="floating-element fe-6" style="top: 60%; right: 15%">🪰</div>
+            <div class="floating-element fe-7" style="bottom: 40%; left: 25%">🐜</div>
+            <div class="floating-element fe-8" style="bottom: 50%; right: 20%">🦗</div>
+            <div class="floating-element fe-9" style="top: 70%; left: 10%">🕷️</div>
+            <div class="floating-element fe-10" style="top: 20%; right: 25%">🦟</div>
+        </div>
+
+        <div class="dust-container">
+            <div class="dust-particle dust1"></div>
+            <div class="dust-particle dust2"></div>
+            <div class="dust-particle dust3"></div>
+            <div class="dust-particle dust4"></div>
+            <div class="dust-particle dust5"></div>
+            <div class="dust-particle dust6"></div>
+            <div class="dust-particle dust7"></div>
+            <div class="dust-particle dust8"></div>
+        </div>
+
+        <div class="container hero__container">
+            <div class="hero__content">
+                <h1 class="hero__title animate-on-scroll" data-animation="fadeInUp">
+                    <span class="hero-title-part">Профессиональное</span>
+                    <span class="hero-title-part">уничтожение вредителей</span>
+                    <span class="hero-title-part">с гарантией до 1 года</span>
+                </h1>
+
+                <p class="hero__subtitle animate-on-scroll" data-animation="fadeInUp" data-delay="200">
+                    Тараканы, клопы, мыши, плесень — мы решаем любые проблемы. Официальный договор. Безопасные препараты.
+                </p>
+
+                <div class="hero__buttons animate-on-scroll" data-animation="fadeInUp" data-delay="400">
+                    <div class="hero__buttons-row">
+                        <button class="btn btn--primary btn--large btn-pulse" data-modal="order">
+                            <i class="fas fa-phone-alt"></i> Вызвать специалиста
+                        </button>
+                        <button class="btn btn--secondary btn--large btn-shine" data-modal="consult">
+                            <i class="fas fa-comments"></i> Бесплатная консультация
+                        </button>
+                    </div>
+                    <button class="btn btn--accent btn--large hero__calc-btn btn-bounce" onclick="document.getElementById('calculator').scrollIntoView({behavior: 'smooth'})">
+                        <i class="fas fa-calculator"></i> Рассчитать стоимость онлайн
+                    </button>
+                </div>
+
+                <div class="stats-counter animate-on-scroll" data-animation="fadeInUp" data-delay="600">
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="2500">0</div>
+                        <div class="stat-label">Довольных клиентов</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="98">0</div>
+                        <div class="stat-label">% Положительных отзывов</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="24">0</div>
+                        <div class="stat-label">/7 Работаем без выходных</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="120">0</div>
+                        <div class="stat-label">Выезжаем в течение 2х часов</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Анимированные преимущества со слайд-шоу -->
+    <section class="features">
+        <div class="features-slideshow">
+            <div class="slide active" style="background-image: url('images/features-bg1.jpg')"></div>
+            <div class="slide" style="background-image: url('images/features-bg2.jpg')"></div>
+            <div class="slide" style="background-image: url('images/features-bg3.jpg')"></div>
+            <div class="slideshow-overlay"></div>
+        </div>
+
+        <div class="container">
+            <h2 class="section-title text-center animate-on-scroll" data-animation="fadeInUp">
+                <span style="color: white">Почему</span> <span class="text-gradient">выбирают нас</span>
+            </h2>
+
+            <div class="features-grid">
+                <div class="feature-card animate-on-scroll" data-animation="zoomIn">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="feature-title">Гарантия</h3>
+                    <p class="feature-desc">Все работы выполняются по договору с гарантией</p>
+                </div>
+
+                <div class="feature-card animate-on-scroll" data-animation="zoomIn" data-delay="100">
+                    <div class="feature-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3 class="feature-title">Выезд в течение 2 часов</h3>
+                    <p class="feature-desc">Работаем круглосуточно, без выходных</p>
+                </div>
+
+                <div class="feature-card animate-on-scroll" data-animation="zoomIn" data-delay="200">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h3 class="feature-title" style="font-size: 1.2rem">Опытные специалисты в сфере обработки</h3>
+                    <p class="feature-desc">Сертифицированные специалисты с опытом работы</p>
+                </div>
+
+                <div class="feature-card animate-on-scroll" data-animation="zoomIn" data-delay="300">
+                    <div class="feature-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3 class="feature-title">Экологичные препараты</h3>
+                    <p class="feature-desc">Безопасно для детей и животных</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Услуги с виджетами -->
+    <section class="services">
+        <div class="services-bg" style="background-image: url('images/services-bg.jpg')"></div>
+        <div class="services-overlay"></div>
+
+        <div class="container">
+            <h2 class="section-title text-center animate-on-scroll" data-animation="fadeInUp">
+                <span style="color: white">Наши</span> <span class="text-gradient">услуги</span>
+            </h2>
+            <p class="section-subtitle text-center animate-on-scroll" data-animation="fadeInUp" data-delay="200">
+                Комплексное решение проблем с вредителями любой сложности
+            </p>
+
+            <div class="services-widgets">
+                <div class="service-widget animate-on-scroll" data-animation="zoomIn">
+                    <div class="service-widget__header">
+                        <div class="service-widget__icon">
+                            <i class="fas fa-bug"></i>
+                        </div>
+                        <h3 class="service-widget__title">Дезинсекция</h3>
+                        <p class="service-widget__subtitle">Уничтожение насекомых</p>
+                    </div>
+                    <div class="service-widget__body">
+                        <ul class="service-widget__features">
+                            <li>Тараканы, клопы, муравьи, блохи, осы, шершни, клещи</li>
+                            <li>Холодный/горячий туман</li>
+                            <li>Усиленная защита</li>
+                            <li>Барьерная защита</li>
+                            <li>Безопасные препараты</li>
+                            <li>Гарантия 1 год</li>
+                        </ul>
+                        <div class="service-widget__price">от 1 800 ₽</div>
+                    </div>
+                    <div class="service-widget__footer">
+                        <button class="btn btn--primary" data-service="Дезинсекция" data-modal="order">
+                            <i class="fas fa-calendar-check"></i> Заказать
+                        </button>
+                    </div>
+                </div>
+
+                <div class="service-widget animate-on-scroll" data-animation="zoomIn" data-delay="100">
+                    <div class="service-widget__header">
+                        <div class="service-widget__icon">
+                            <i class="fas fa-mouse"></i>
+                        </div>
+                        <h3 class="service-widget__title">Дератизация</h3>
+                        <p class="service-widget__subtitle">Борьба с грызунами</p>
+                    </div>
+                    <div class="service-widget__body">
+                        <ul class="service-widget__features">
+                            <li>Крысы, мыши, полевки</li>
+                            <li>Электронные ловушки</li>
+                            <li>Ультразвук</li>
+                            <li>Безопасно для животных</li>
+                            <li>Гарантия 1 год</li>
+                        </ul>
+                        <div class="service-widget__price">от 2 500 ₽</div>
+                    </div>
+                    <div class="service-widget__footer">
+                        <button class="btn btn--primary" data-service="Дератизация" data-modal="order">
+                            <i class="fas fa-calendar-check"></i> Заказать
+                        </button>
+                    </div>
+                </div>
+
+                <div class="service-widget animate-on-scroll" data-animation="zoomIn" data-delay="200">
+                    <div class="service-widget__header">
+                        <div class="service-widget__icon">
+                            <i class="fas fa-virus-slash"></i>
+                        </div>
+                        <h3 class="service-widget__title">Дезинфекция</h3>
+                        <p class="service-widget__subtitle">Обеззараживание</p>
+                    </div>
+                    <div class="service-widget__body">
+                        <ul class="service-widget__features">
+                            <li>Вирусы, бактерии, плесень, грибок</li>
+                            <li>Профессиональные препараты</li>
+                            <li>Уничтожение запахов</li>
+                            <li>Гипоаллергенные и сертифицированные препараты</li>
+                        </ul>
+                        <div class="service-widget__price">от 2 200 ₽</div>
+                    </div>
+                    <div class="service-widget__footer">
+                        <button class="btn btn--primary" data-service="Дезинфекция" data-modal="order">
+                            <i class="fas fa-calendar-check"></i> Заказать
+                        </button>
+                    </div>
+                </div>
+
+                <div class="service-widget animate-on-scroll" data-animation="zoomIn" data-delay="300">
+                    <div class="service-widget__header">
+                        <div class="service-widget__icon">
+                            <i class="fas fa-spray-can-sparkles"></i>
+                        </div>
+                        <h3 class="service-widget__title">Комплексная</h3>
+                        <p class="service-widget__subtitle">Все виды обработки</p>
+                    </div>
+                    <div class="service-widget__body">
+                        <ul class="service-widget__features">
+                            <li>Все виды вредителей</li>
+                            <li>Дезинсекция + дератизация</li>
+                            <li>Дезинфекция помещений</li>
+                            <li>Скидка 15% на комплекс</li>
+                            <li>Гарантия 1 год</li>
+                        </ul>
+                        <div class="service-widget__price">от 4 500 ₽</div>
+                    </div>
+                    <div class="service-widget__footer">
+                        <button class="btn btn--primary" data-service="Комплексная обработка" data-modal="order">
+                            <i class="fas fa-calendar-check"></i> Заказать
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center animate-on-scroll" data-animation="fadeInUp" data-delay="400">
+                <a href="services.html" class="btn btn--primary btn--large btn-glow">
+                    <i class="fas fa-list"></i> Все услуги и подробные цены
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Как мы работаем с анимацией -->
+    <section id="process" class="process">
+        <div class="process-bg" style="background-image: url('images/process-bg.jpg')"></div>
+        <div class="process-overlay"></div>
+
+        <div class="container">
+            <h2 class="section-title text-center animate-on-scroll" data-animation="fadeInUp">
+                <span style="color: white">Как мы</span> <span class="text-gradient">работаем</span>
+            </h2>
+
+            <div class="process-timeline">
+                <div class="process-step animate-on-scroll" data-animation="slideInLeft">
+                    <div class="step-number">
+                        <span>01</span>
+                    </div>
+                    <div class="step-content">
+                        <h3 class="step-title">Заявка или звонок</h3>
+                        <p class="step-desc">Оставляете заявку на сайте или звоните нам. Менеджер уточняет детали за 5 минут.</p>
+                    </div>
+                    <div class="step-icon">
+                        <i class="fas fa-phone-volume"></i>
+                    </div>
+                </div>
+
+                <div class="process-step animate-on-scroll" data-animation="slideInRight">
+                    <div class="step-number">
+                        <span>02</span>
+                    </div>
+                    <div class="step-content">
+                        <h3 class="step-title">Бесплатный выезд</h3>
+                        <p class="step-desc">Специалист приезжает в течение 1 часа для оценки проблемы и расчета стоимости.</p>
+                    </div>
+                    <div class="step-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                </div>
+
+                <div class="process-step animate-on-scroll" data-animation="slideInLeft">
+                    <div class="step-number">
+                        <span>03</span>
+                    </div>
+                    <div class="step-content">
+                        <h3 class="step-title">Профессиональная обработка</h3>
+                        <p class="step-desc">Проводим обработку современным оборудованием и безопасными препаратами.</p>
+                    </div>
+                    <div class="step-icon">
+                        <i class="fas fa-spray-can"></i>
+                    </div>
+                </div>
+
+                <div class="process-step animate-on-scroll" data-animation="slideInRight">
+                    <div class="step-number">
+                        <span>04</span>
+                    </div>
+                    <div class="step-content">
+                        <h3 class="step-title">Гарантия результата</h3>
+                        <p class="step-desc">Подписываем договор с гарантией до 1 года. Контрольный выезд при необходимости.</p>
+                    </div>
+                    <div class="step-icon">
+                        <i class="fas fa-file-contract"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Галерея работ "до/после" (УДАЛЕНА) -->
+    <!-- Секция удалена в соответствии с заданием -->
+
+    <!-- Калькулятор стоимости (С ИСПРАВЛЕННЫМИ ЦВЕТАМИ ТЕКСТА) -->
+    <section id="calculator" class="calculator">
+        <div class="container">
+            <h2 class="section-title text-center animate-on-scroll" data-animation="fadeInUp">
+                Калькулятор <span class="text-gradient">стоимости</span>
+            </h2>
+            <p class="section-subtitle text-center animate-on-scroll" data-animation="fadeInUp" data-delay="200">
+                Рассчитайте примерную стоимость обработки за 1 минуту
+            </p>
+
+            <div class="calculator__wrapper">
+                <form id="calculatorForm" class="calculator-form">
+                    <div class="form-group animate-on-scroll" data-animation="fadeInLeft">
+                        <label for="serviceType"><i class="fas fa-tools"></i> Тип услуги</label>
+                        <select id="serviceType" name="serviceType" required class="select-animated">
+                            <option value="" disabled selected>Выберите услугу</option>
+                            <option value="cockroach">Уничтожение тараканов</option>
+                            <option value="bedbug">Уничтожение клопов</option>
+                            <option value="rodent">Уничтожение грызунов</option>
+                            <option value="disinfection">Дезинфекция помещений</option>
+                            <option value="complex">Комплексная обработка</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group animate-on-scroll" data-animation="fadeInLeft" data-delay="100">
+                        <label for="propertyType"><i class="fas fa-building"></i> Тип объекта</label>
+                        <select id="propertyType" name="propertyType" required class="select-animated">
+                            <option value="" disabled selected>Выберите объект</option>
+                            <option value="flat">Квартира</option>
+                            <option value="house">Частный дом</option>
+                            <option value="office">Офис</option>
+                            <option value="cafe">Кафе/ресторан</option>
+                            <option value="warehouse">Склад/производство</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group animate-on-scroll" data-animation="fadeInLeft" data-delay="200">
+                        <label for="area"><i class="fas fa-ruler-combined"></i> Площадь (м²)</label>
+                        <div class="range-container">
+                            <input type="range" id="area" name="area" min="10" max="500" value="50" step="10" class="range-slider">
+                            <div class="range-value">
+                                <span id="areaValue">50 м²</span>
+                                <span class="range-hint">(двигайте ползунок)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group animate-on-scroll" data-animation="fadeInLeft" data-delay="300">
+                        <label><i class="fas fa-plus-circle"></i> Дополнительные опции</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox checkbox-modern">
+                                <input type="checkbox" name="options" value="urgent">
+                                <span class="checkmark"></span>
+                                <span class="checkbox-text">Срочный выезд (в течении 2 часов) +20%</span>
+                            </label>
+                            <label class="checkbox checkbox-modern">
+                                <input type="checkbox" name="options" value="strengthened">
+                                <span class="checkmark"></span>
+                                <span class="checkbox-text">Усиленная защита +15%</span>
+                            </label>
+                            <label class="checkbox checkbox-modern">
+                                <input type="checkbox" name="options" value="barrier">
+                                <span class="checkmark"></span>
+                                <span class="checkbox-text">Барьерная защита +20%</span>
+                            </label>
+                            <label class="checkbox checkbox-modern">
+                                <input type="checkbox" name="options" value="odorless">
+                                <span class="checkmark"></span>
+                                <span class="checkbox-text">Препараты без запаха +20%</span>
+                            </label>
+                            <label class="checkbox checkbox-modern">
+                                <input type="checkbox" name="options" value="sticker">
+                                <span class="checkmark"></span>
+                                <span class="checkbox-text">Наклейка сеточки от тараканов +5%</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="calculator__result animate-on-scroll" data-animation="zoomIn">
+                        <div class="result-label">Примерная стоимость:</div>
+                        <div class="result-price" id="totalPrice">2 500 ₽</div>
+                        <div class="result-note">*Точную стоимость уточнит специалист после бесплатного выезда</div>
+                        <div class="result-savings">
+                            <i class="fas fa-piggy-bank"></i> Экономия при онлайн-заказе: <span class="savings-amount">300 ₽</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn--primary btn--block btn-pulse animate-on-scroll" data-animation="fadeInUp">
+                        <i class="fas fa-paper-plane"></i> Оставить заявку с этой ценой
+                    </button>
+                </form>
+
+                <div class="calculator__info animate-on-scroll" data-animation="fadeInRight">
+                    <h3 class="info-title"><i class="fas fa-check-circle"></i> Что входит в стоимость?</h3>
+                    <ul class="info-list">
+                        <li><i class="fas fa-check"></i> Выезд специалиста на объект</li>
+                        <li><i class="fas fa-check"></i> Осмотр и консультация</li>
+                        <li><i class="fas fa-check"></i> Профессиональные препараты</li>
+                        <li><i class="fas fa-check"></i> Работа специалиста с оборудованием</li>
+                        <li><i class="fas fa-check"></i> Рекомендации по профилактике</li>
+                        <li><i class="fas fa-check"></i> Гарантия в договоре</li>
+                    </ul>
+
+                    <div class="info-tip">
+                        <div class="tip-icon">
+                            <i class="fas fa-gift"></i>
+                        </div>
+                        <div class="tip-content">
+                            <strong>Выгодно:</strong> При заказе комплексной обработки скидка 15% на последующие услуги.
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 25px; text-align: center;">
+                        <a href="client-memo.html" class="btn btn--secondary" style="display: inline-block; padding: 12px 20px; font-size: 0.9rem;">
+                            <i class="fas fa-file-alt"></i> Ознакомиться с памяткой клиенту
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Отзывы с каруселью и кнопкой "Оставить отзыв" -->
+    <section id="reviews" class="reviews">
+        <div class="container">
+            <h2 class="section-title text-center animate-on-scroll" data-animation="fadeInUp">
+                <span style="color: white">Отзывы</span> <span class="text-gradient">клиентов</span>
+            </h2>
+
+            <div class="reviews-carousel">
+                <div class="carousel-container">
+                    <div class="review-slide active">
+                        <div class="review-card" style="background-color: #ffffff; color: #000000;">
+                            <div class="review-card__header">
+                                <div class="review-card__avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div>
+                                    <div class="review-card__author" style="color: #000000;">Анна Иванова</div>
+                                    <div class="review-card__date" style="color: #5a6268;">15 марта 2024</div>
+                                    <div class="review-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="review-card__text" style="color: #000000;">
+                                "Вызывали службу для уничтожения клопов в двухкомнатной квартире. Приехали вовремя, все объяснили, обработали тщательно. Запах выветрился через сутки. Прошло уже 3 месяца — насекомых нет. Спасибо!"
+                            </div>
+                            <div class="review-service">
+                                <i class="fas fa-tag"></i> Дезинсекция
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="review-slide">
+                        <div class="review-card" style="background-color: #ffffff; color: #000000;">
+                            <div class="review-card__header">
+                                <div class="review-card__avatar">
+                                    <i class="fas fa-user-tie"></i>
+                                </div>
+                                <div>
+                                    <div class="review-card__author" style="color: #000000;">Павел Смирнов</div>
+                                    <div class="review-card__date" style="color: #5a6268;">2 апреля 2024</div>
+                                    <div class="review-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="review-card__text" style="color: #000000;">
+                                "Долго боролся с тараканами в кафе самостоятельно, но безуспешно. Решил обратиться к профессионалам. Обработали кухню и склад, дали гарантию 1 год. Тараканов не видно уже 5 месяцев."
+                            </div>
+                            <div class="review-service">
+                                <i class="fas fa-tag"></i> Дезинсекция для бизнеса
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="review-slide">
+                        <div class="review-card" style="background-color: #ffffff; color: #000000;">
+                            <div class="review-card__header">
+                                <div class="review-card__avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div>
+                                    <div class="review-card__author" style="color: #000000;">Мария Ковалева</div>
+                                    <div class="review-card__date" style="color: #5a6268;">22 апреля 2024</div>
+                                    <div class="review-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="review-card__text" style="color: #000000;">
+                                "В частном доме завелись мыши. Специалист приехал, осмотрел, расставил ловушки и обработал потенциальные места проникновения. Через неделю мыши исчезли. Вежливый персонал, аккуратная работа."
+                            </div>
+                            <div class="review-service">
+                                <i class="fas fa-tag"></i> Дератизация
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="carousel-controls">
+                    <button class="carousel-prev"><i class="fas fa-chevron-left"></i></button>
+                    <div class="carousel-dots">
+                        <span class="dot active"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                    </div>
+                    <button class="carousel-next"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+
+            <div class="text-center" style="margin-top: 40px;">
+                <button class="btn btn--secondary btn--large" id="addReviewBtn" data-modal="review">
+                    <i class="fas fa-pen"></i> Оставить отзыв
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA секция -->
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-content animate-on-scroll" data-animation="zoomIn">
+            <h2 class="cta-title">Избавьтесь от вредителей уже сегодня!</h2>
+            <p class="cta-subtitle">Оставьте заявку и получите бесплатную консультацию специалиста</p>
+
+            <div class="cta-features">
+                <div class="cta-feature">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Бесплатный выезд</span>
+                </div>
+                <div class="cta-feature">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Гарантия до 1 года</span>
+                </div>
+                <div class="cta-feature">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Оплата по результату</span>
+                </div>
+            </div>
+
+            <div class="cta-form">
+                <div class="form-row">
+                    <input type="text" placeholder="Ваше имя" class="cta-input" id="ctaName">
+                    <input type="tel" placeholder="Ваш телефон" class="cta-input" id="ctaPhone">
+                    <button class="btn btn--accent btn--large cta-btn" data-modal="consult">
+                        <i class="fas fa-paper-plane"></i> Получить консультацию
+                    </button>
+                </div>
+                <p class="cta-note">
+                    Нажимая кнопку, вы соглашаетесь с
+                    <button type="button" class="consent-link" data-modal="consent">обработкой персональных данных</button>
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Модальные окна -->
+    <div class="modal" id="consultModal">
+        <div class="modal__content">
+            <button class="modal__close" aria-label="Закрыть">&times;</button>
+            <h3 class="modal__title">Бесплатная консультация</h3>
+            <p class="modal__text">Оставьте контакты, и наш специалист перезвонит вам в течение 15 минут</p>
+
+            <form id="consultForm" class="contact-form">
+                <div class="form-group">
+                    <input type="text" name="name" placeholder="Ваше имя" required>
+                </div>
+                <div class="form-group">
+                    <input type="tel" name="phone" placeholder="Телефон" required>
+                </div>
+                <div class="form-group">
+                    <textarea name="message" placeholder="Опишите проблему (необязательно)" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn btn--primary btn--block">Жду звонка</button>
+                <p class="form-note">
+                    Нажимая кнопку, вы соглашаетесь с
+                    <button type="button" class="consent-link" data-modal="consent">обработкой персональных данных</button>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="orderModal">
+        <div class="modal__content">
+            <button class="modal__close" aria-label="Закрыть">&times;</button>
+            <h3 class="modal__title">Заявка на услугу</h3>
+            <p class="modal__text">Мы перезвоним для уточнения деталей и согласования времени выезда</p>
+
+            <form id="orderForm" class="contact-form">
+                <div class="form-group">
+                    <input type="text" name="name" placeholder="Ваше имя" required>
+                </div>
+                <div class="form-group">
+                    <input type="tel" name="phone" placeholder="Телефон" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" name="service" id="serviceInput" placeholder="Услуга" readonly>
+                </div>
+                <div class="form-group">
+                    <textarea name="address" placeholder="Адрес объекта" required rows="2"></textarea>
+                </div>
+                <div style="margin-top: 10px; margin-bottom: 10px;">
+                    <label class="checkbox checkbox-modern" style="color: #000000;">
+                        <input type="checkbox" name="clientMemoAgreement" id="clientMemoAgreement" required>
+                        <span class="checkmark"></span>
+                        <span class="checkbox-text">Я ознакомлен(а) и согласен(на) с <a href="client-memo.html" target="_blank" style="color: var(--primary); text-decoration: underline;">Памяткой клиенту</a> и обязуюсь соблюдать все правила поведения после обработки</span>
+                    </label>
+                </div>
+                <button type="submit" class="btn btn--primary btn--block">Вызвать специалиста</button>
+                <p class="form-note">
+                    Нажимая кнопку, вы соглашаетесь с
+                    <button type="button" class="consent-link" data-modal="consent">обработкой персональных данных</button>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Модальное окно для отзыва -->
+    <div class="modal" id="reviewModal">
+        <div class="modal__content">
+            <button class="modal__close" aria-label="Закрыть">&times;</button>
+            <h3 class="modal__title">Оставить отзыв</h3>
+            <p class="modal__text">Поделитесь вашим опытом работы с нашей компанией</p>
+
+            <form id="reviewForm" class="contact-form">
+                <div class="form-group">
+                    <input type="text" name="name" placeholder="Ваше имя" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" name="city" placeholder="Город" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" name="service" placeholder="Какая услуга была оказана?" required>
+                </div>
+                <div class="form-group">
+                    <label>Оценка:</label>
+                    <div class="rating-stars">
+                        <span class="star" data-value="1">★</span>
+                        <span class="star" data-value="2">★</span>
+                        <span class="star" data-value="3">★</span>
+                        <span class="star" data-value="4">★</span>
+                        <span class="star" data-value="5">★</span>
+                    </div>
+                    <input type="hidden" name="rating" id="ratingValue" value="5">
+                </div>
+                <div class="form-group">
+                    <textarea name="review" placeholder="Ваш отзыв" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn btn--primary btn--block">Отправить отзыв</button>
+                <p class="form-note">Отзыв будет опубликован после модерации</p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Футер -->
+    <footer id="contacts" class="footer">
+        <div class="container">
+            <div class="footer__grid">
+                <div class="footer__col">
+                    <a href="index.html" class="footer-logo">
+                        <span class="logo__primary">DEZ</span><span class="logo__secondary">-ONE</span>
+                    </a>
+                    <p class="footer__text">Профессиональная дезинсекция, дератизация и дезинфекция. Работаем с 2016 года.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="ВКонтакте"><i class="fab fa-vk"></i></a>
+                        <a href="https://t.me/dezon_pro" target="_blank" aria-label="Telegram"><i class="fab fa-telegram"></i></a>
+                        <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer__col">
+                    <h4 class="footer__title">Контакты</h4>
+                    <div class="footer__contacts">
+                        <a href="tel:+79138572271" class="contact-link">
+                            <i class="fas fa-phone"></i> 8-913-857-22-71
+                        </a>
+                        <p class="contact-text">Круглосуточно</p>
+                        <a href="mailto:prokudinvladislav9@gmail.com" class="contact-link">
+                            <i class="fas fa-envelope"></i> prokudinvladislav9@gmail.com
+                        </a>
+                        <p class="contact-text"><i class="fas fa-map-marker-alt"></i> г. Алтайская, ул. Алтайская, д. 10</p>
+                    </div>
+                </div>
+
+                <div class="footer__col">
+                    <h4 class="footer__title">Остались вопросы?</h4>
+                    <form id="footerForm" class="footer-form">
+                        <input type="text" name="name" placeholder="Имя" required>
+                        <input type="tel" name="phone" placeholder="Телефон" required>
+                        <button type="submit" class="btn btn--primary">
+                            <i class="fas fa-phone-alt"></i> Перезвоните мне
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer__bottom">
+                <p>&copy; 2026 DEZ-ONE. Все права защищены.</p>
+                <p>ИП Иванов И.И. | ОГРНИП 123456789012345</p>
+                <div>
+                    <a href="#" class="footer__link" id="privacyPolicyLink">Политика конфиденциальности</a>
+                    <a href="#" class="footer__link" id="clientAgreementLink">Клиентское соглашение</a>
+                    <a href="#" class="footer__link" id="userAgreementLink">Пользовательское соглашение</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Виджет обратного звонка -->
+    <button class="callback-widget" aria-label="Заказать обратный звонок" data-modal="consult">
+        <span class="callback-widget__icon"><i class="fas fa-phone-alt"></i></span>
+        <span class="callback-widget__text">Заказать звонок</span>
+    </button>
+
+    <!-- Кнопка наверх -->
+    <button class="scroll-top" aria-label="Наверх">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- МОДАЛЬНЫЕ ОКНА ДЛЯ СОГЛАШЕНИЙ (БЕЛЫЙ ТЕКСТ НА ТЕМНОМ ФОНЕ) -->
+    <!-- Политика конфиденциальности -->
+    <div class="modal" id="privacyPolicyModal">
+        <div class="modal__content" style="max-width: 800px; max-height: 80vh; overflow-y: auto; background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%); color: #ffffff !important;">
+            <button class="modal__close" aria-label="Закрыть" style="color: #ffffff;">&times;</button>
+            <h3 class="modal__title" style="color: var(--primary); margin-bottom: 25px;">Политика конфиденциальности</h3>
+
+            <div style="text-align: left; color: #ffffff !important;">
+                <h4 style="color: var(--primary); margin-top: 20px; margin-bottom: 10px;">1. Общие положения</h4>
+                <p style="color: #ffffff !important;">1.1. Настоящая Политика конфиденциальности (далее — Политика) является официальным документом Индивидуального предпринимателя Иванова И.И. (ОГРНИП 123456789012345), действующего на основании законодательства РФ, и определяет порядок обработки и защиты информации о физических и юридических лицах (далее — Пользователи), использующих Сайт https://dezon.ru (далее — Сайт).</p>
+                <p style="color: #ffffff !important;">1.2. Целью Политики является обеспечение защиты прав и свобод Пользователя при обработке его персональных данных, в том числе защиты прав на неприкосновенность частной жизни, личную и семейную тайну.</p>
+                <p style="color: #ffffff !important;">1.3. Использование Сайта означает безоговорочное согласие Пользователя с настоящей Политикой. В случае несогласия с условиями Политики Пользователь обязан прекратить использование Сайта.</p>
+                <p style="color: #ffffff !important;">1.4. Действующая редакция Политики находится на Сайте в открытом доступе. Оператор имеет право вносить изменения в Политику. Новая редакция Политики вступает в силу с момента ее размещения на Сайте, если иное не предусмотрено новой редакцией.</p>
+
+                <h4 style="color: var(--primary); margin-top: 20px; margin-bottom: 10px;">2. Персональная информация пользователей</h4>
+                <p style="color: #ffffff !important;">2.1. Под персональной информацией в настоящей Политике понимается:</p>
+                <ul style="list-style-type: disc; padding-left: 30px; margin-bottom: 15px;">
+                    <li style="color: #ffffff !important;">Информация, которую Пользователь предоставляет о себе самостоятельно при заполнении форм обратной связи, регистрации, оформлении заказа на Сайте, включая: фамилию, имя, отчество; номер контактного телефона; адрес электронной почты; адрес местонахождения объекта; иные данные, предоставляемые Пользователем.</li>
+                    <li style="color: #ffffff !important;">Данные, которые автоматически передаются Сайтом в процессе его использования с помощью установленного на устройстве Пользователя программного обеспечения, в том числе IP-адрес, информация из cookie, данные об используемом браузере, время доступа, реферер (адрес предыдущей страницы).</li>
+                </ul>
+                <p style="color: #ffffff !important;">2.2. Оператор не обрабатывает специальные категории персональных данных, касающиеся расовой, национальной принадлежности, политических взглядов, религиозных или философских убеждений, состояния здоровья, интимной жизни.</p>
+
+                <h4 style="color: var(--primary); margin-top: 20px; margin-bottom: 10px;">3. Цели сбора и обработки персональной информации</h4>
+                <p style="color: #ffffff !important;">3.1. Оператор осуществляет сбор и обработку только той персональной информации, которая необходима для исполнения договоров и соглашений с Пользователем, а также для соблюдения требований законодательства РФ.</p>
+                <p style="color: #ffffff !important;">3.2. Персональная информация Пользователя используется в следующих целях:</p>
+                <ul style="list-style-type: disc; padding-left: 30px; margin-bottom: 15px;">
+                    <li style="color: #ffffff !important;">Идентификация Пользователя в рамках договоров оказания услуг;</li>
+                    <li style="color: #ffffff !important;">Связь с Пользователем, включая направление уведомлений, запросов и информации, касающихся использования Сайта, оказания услуг;</li>
+                    <li style="color: #ffffff !important;">Обработка заявок и запросов Пользователя;</li>
+                    <li style="color: #ffffff !important;">Улучшение качества работы Сайта, удобства его использования;</li>
+                    <li style="color: #ffffff !important;">Проведение статистических и иных исследований на основе обезличенных данных;</li>
+                    <li style="color: #ffffff !important;">Защита прав и законных интересов Оператора и третьих лиц.</li>
+                </ul>
+
+                <h4 style="color: var(--primary); margin-top: 20px; margin-bottom: 10px;">4. Условия обработки персональной информации</h4>
+                <p style="color: #ffffff !important;">4.1. Обработка персональной информации Пользователя осуществляется с использованием средств автоматизации, а также без использования таких средств, любым законным способом. Обработка производится бессрочно до момента отзыва Пользователем согласия на обработку персональных данных.</p>
+                <p style="color: #ffffff !important;">4.2. Оператор не передает персональную информацию Пользователя третьим лицам без его согласия, за исключением случаев, когда это необходимо для исполнения договора (например, для передачи заказа курьерской службе, платежным системам), либо в случаях, установленных законодательством РФ.</p>
+                <p style="color: #ffffff !important;">4.3. Оператор принимает все необходимые правовые, организационные и технические меры для защиты персональной информации Пользователя от неправомерного или случайного доступа, уничтожения, изменения, блокирования, копирования, распространения, а также от иных неправомерных действий третьих лиц.</p>
+                <p style="color: #ffffff !important;">4.4. При утрате или разглашении персональных данных Оператор уведомляет Пользователя и уполномоченный орган по защите прав субъектов персональных данных в сроки, установленные законодательством РФ.</p>
+
+                <h4 style="color: var(--primary); margin-top: 20px; margin-bottom: 10px;">5. Права и обязанности Пользователей</h4>
+                <p style="color: #ffffff !important;">5.1. Пользователь вправе:</p>
+                <ul style="list-style-type: disc; padding-left: 30px; margin-bottom: 15px;">
+                    <li style="color: #ffffff !important;">Получать информацию, касающуюся обработки его персональных данных;</li>
+                    <li style="color: #ffffff !important;">Требовать уточнения своих персональных данных, их блокирования или уничтожения в случае, если персональные данные являются неполными, устаревшими, неточными, незаконно полученными или не являются необходимыми для заявленной цели обработки;</li>
+                    <li style="color: #ffffff !important;">Отозвать согласие на обработку персональных данных путем направления письменного заявления Оператору;</li>
+                    <li style="color: #ffffff !important;">Обжаловать действия или бездействие Оператора в уполномоченный орган по защите прав субъектов персональных данных или в судебном порядке.</li>
+                </ul>
+
+                <h4 style="color: var(--primary); margin-top: 20px; margin-bottom: 10px;">6. Меры по защите персональных данных</h4>
+                <p style="color: #ffffff !important;">6.1. Оператор назначает ответственного за организацию обработки персональных данных.</p>
+                <p style="color: #ffffff !important;">6.2. Оператор применяет следующие меры защиты персональных данных: назначение лиц, ответственных за обработку персональных данных; ограничение и разграничение доступа к персональным данным; применение антивирусных средств; использование межсетевых экранов; резервирование данных; контроль за принимаемыми мерами.</p>
+                <p style="color: #ffffff !important;">6.3. Обработка персональных данных на бумажных носителях осуществляется в специально выделенных для этого помещениях, с обеспечением сохранности документов.</p>
+
+                <h4 style="color: var(--primary); margin-top: 20px; margin-bottom: 10px;">7. Заключительные положения</h4>
+                <p style="color: #ffffff !important;">7.1. Настоящая Политика действует бессрочно до замены ее новой редакцией.</p>
+                <p style="color: #ffffff !important;">7.2. Все споры, возникающие из отношений, регулируемых настоящей Политикой, разрешаются путем переговоров. При недостижении согласия спор подлежит рассмотрению в суде по месту регистрации Оператора в соответствии с законодательством РФ.</p>
+                <p style="color: #ffffff !important;">7.3. Лица, виновные в нарушении правил обработки персональных данных, несут гражданскую, административную, уголовную и дисциплинарную ответственность в соответствии с законодательством РФ.</p>
+
+                <h4 style="color: var(--primary); margin-top: 20px; margin-bottom: 10px;">8. Контактная информация</h4>
+                <p style="color: #ffffff !important;">По всем вопросам, связанным с обработкой персональных данных, Пользователь может обратиться:</p>
+                <p style="color: #ffffff !important;">Email: prokudinvladislav9@gmail.com</p>
+                <p style="color: #ffffff !important;">Телефон: 8-913-857-22-71</p>
+                <p style="color: #ffffff !important;">Адрес для корреспонденции: г. Алтайская, ул. Алтайская, д. 10</p>
+                <p style="color: #ffffff !important;">ИП Иванов И.И., ОГРНИП 123456789012345</p>
+
+                <p style="margin-top: 30px; font-style: italic; color: #ffffff !important;">Дата последнего обновления: 26 февраля 2026 г.</p>
+            </div>
+
+            <div style="margin-top: 30px; text-align: center;">
+                <button class="btn btn--primary" onclick="document.getElementById('privacyPolicyModal').classList.remove('active'); document.body.style.overflow = '';">Закрыть</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Клиентское соглашение -->
+    <div class="modal" id="clientAgreementModal">
+        <div class="modal__content" style="max-width: 800px; max-height: 80vh; overflow-y: auto; background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%); color: #ffffff !important;">
+            <button class="modal__close" aria-label="Закрыть" style="color: #ffffff;">&times;</button>
+            <h3 class="modal__title" style="color: var(--primary); margin-bottom: 25px;">Клиентское соглашение</h3>
+
+            <div style="text-align: left; color: #ffffff !important;">
+                <h4 style="color: var(--primary); margin-top: 20px; margin-bottom: 10px;">1. Предмет соглашения</h4>
+                <p style="color: #ffffff !important;">1.1. Индивидуальный предприниматель Иванов И.И. (далее — Исполнитель) обязуется по заданию Заказчика оказать услуги по дезинсекции, дератизации, дезинфекции и иные услуги, указанные на Сайте https://dezon.ru (далее — Услуги), а Заказчик обязуется принять и оплатить оказанные Услуги.</p>
+                <p style="color: #ffffff !important;">1.2. Настоящее Клиентское соглашение является публичной офертой. Акцептом признается оформление Заказчиком заявки на Сайте или по телефону, либо оплата Услуг, либо совершение иных конклюдентных действий, свидетельствующих о согласии с условиями настоящего Соглашения.</p>
+                <p style="color: #ffffff !important;">1.3. Факт ознакомления с Памяткой клиенту и настоящим Соглашением подтверждается отметкой в соответствующем поле формы заявки на Сайте.</p>
+
+                <h4 style="color: var(--primary); margin-top: 20px; margin-bottom: 10px;">2. Порядок оказания услуг</h4>
+                <p style="color: #ffffff !important;">2.1. Заказчик оставляет заявку на Сайте, по телефону или через мессенджеры. Менеджер Исполнителя связывается с Заказчиком для согласования даты, времени и адреса оказания Услуг, уточнения стоимости.</p>
+                <p style="color: #ffffff !important;">2.2. Исполнитель гарантирует прибытие специалиста на объект в согласованное время. В случае задержки более чем на 30 минут Исполнитель уведомляет Заказчика.</p>
+                <p style="color: #ffffff !important;">2.3. До начала оказания Услуг специалист Исполнителя проводит осмотр объекта, согласовывает с Заказчиком план обработки, объем работ и окончательную стоимость.</p>
+                <p style="color: #ffffff !important;">2.4. Исполнитель использует сертифицированные и безопасные препараты и оборудование. По требованию Заказчика Исполнитель предоставляет копии сертификатов и деклараций соответствия.</p>
+                <p style="color: #ffffff !important;">2.5. После оказания Услуг составляется Акт выполненных работ (в простой письменной форме или в форме электронного документа). Подписание Акта Заказчиком подтверждает, что Услуги оказаны надлежащим образом, в полном объеме, претензий к качеству Заказчик не имеет.</p>
+
+                <h4 style="color: var(--primary); margin-top: 20px; margin-bottom: 10px;">3. Обязанности Заказчика</h4>
+                <p style="color: #ffffff !important;">3.1. Заказчик обязуется:</p>
+                <ul style="list-style-type: decimal; padding-left: 30px; margin-bottom: 15px;">
+                    <li style="color: #ffffff !important;">Обеспечить доступ специалиста на объект в согласованное время;</li>
+                    <li style="color: #ffffff !important;">Выполнить подготовительные мероприятия, указанные в Памятке клиенту;</li>
+                    <li style="color: #ffffff !important;">Удалить из помещения людей (особенно детей, беременных женщин, лиц с аллергией) и домашних животных на время обработки и в течение экспозиции;</li>
+                    <li style="color: #ffffff !important;">Не находиться в помещении во время обработки без специальных средств защиты;</li>
+                    <li style="color: #ffffff !important;">Соблюдать рекомендации специалиста по завершении обработки (проветривание, уборка);</li>
+                    <li style="color: #ffffff !important;">Своевременно оплатить услуги.</li>
+                </ul>
+                <p style="color: #ffffff !important;">3.2. Невыполнение Заказчиком обязанностей, указанных в п. 3.1., освобождает Исполнителя от гарантийных обязательств.</p>
+
+                <h4 style="color: var(--primary); margin-top: 20px; margin-bottom: 10px;">4. Стоимость и порядок расчетов</h4>
+                <p style="color: #ffffff !important;">4.1. Стоимость Услуг определяется на основании цен, указанных на Сайте, и фиксируется в заявке. Окончательная стоимость может быть скорректирована после осмотра объекта специалистом.</p>
+                <p style="color: #ffffff !important;">4.2. Оплата производится в российских рублях наличными средствами специалисту после оказания Услуг, либо безналичным переводом на расчетный счет Исполнителя.</p>
+                <p style="color: #ffffff !important;">4.3. При безналичной оплате моментом оплаты считается поступление денежных средств на расчетный счет Исполнителя.</p>
+
+                <h4 style="color: var(--primary); margin-top: 20px; margin-bottom: 10px;">5. Гарантийные обязательства</h4>
+                <p style="color: #ffffff !important;">5.1. Исполнитель предоставляет гарантию на оказанные услуги:</p>
+                <ul style="list-style-type: disc; padding-left: 30px; margin-bottom: 15px;">
+                    <li style="color: #ffffff !important;">Дезинсекция — 1 (один) год;</li>
+                    <li style="color: #ffffff !important;">Дератизация — 1 (один) год;</li>
+                    <li style="color: #ffffff !important;">Дезинфекция — от 1 до 6 месяцев в зависимости от типа обработки;</li>
+                    <li style="color: #ffffff !important;">Акарицидная обработка — 1 (один) сезон;</li>
+                    <li style="color: #ffffff !important;">Демиркуризация — без гарантийных обязательств (разовый акт).</li>
+                </ul>
+                <p style="color: #ffffff !important;">5.2. Гарантия действует при условии соблюдения Заказчиком всех рекомендаций Исполнителя по подготовке и уборке после обработки, а также при отсутствии повторного заражения извне.</p>
+                <p style="color: #ffffff !important;">5.3. Для реализации гарантийного обслуживания Заказчик обязан предоставить доступ специалисту на объект в течение 3 (трех) рабочих дней с момента обнаружения вредителей.</p>
+
+                <h4 style="color: var(--primary); margin-top: 20px; margin-bottom: 10px;">6. Ответственность сторон</h4>
+                <p style="color: #ffffff !important;">6.1. Исполнитель несет ответственность за качество оказанных услуг в соответствии с законодательством РФ и настоящим Соглашением.</p>
+                <p style="color: #ffffff !important;">6.2. Исполнитель не несет ответственности за порчу имущества Заказчика, если это имущество не было подготовлено к обработке в соответствии с Памяткой клиенту.</p>
+                <p style="color: #ffffff !important;">6.3. Заказчик несет ответственность за достоверность предоставленной информации (площадь объекта, степень заражения, наличие детей/животных).</p>
+                <p style="color: #ffffff !important;">6.4. Заказчик несет полную ответственность за жизнь и здоровье лиц, оставленных в помещении во время обработки в нарушение требований безопасности.</p>
+
+                <h4 style="color: var(--primary); margin-top: 20px; margin-bottom: 10px;">7. Порядок разрешения споров</h4>
+                <p style="color: #ffffff !important;">7.1. Все споры разрешаются путем переговоров с обязательным соблюдением претензионного порядка. Срок ответа на претензию — 10 (десять) рабочих дней.</p>
+                <p style="color: #ffffff !important;">7.2. В случае невозможности разрешения спора путем переговоров, спор подлежит рассмотрению в суде по месту регистрации Исполнителя в соответствии с законодательством РФ.</p>
+
+                <h4 style="color: var(--primary); margin-top: 20px; margin-bottom: 10px;">8. Заключительные положения</h4>
+                <p style="color: #ffffff !important;">8.1. Настоящее Соглашение вступает в силу с момента Акцепта Заказчиком и действует до полного исполнения сторонами своих обязательств.</p>
+                <p style="color: #ffffff !important;">8.2. Во всем, что не урегулировано настоящим Соглашением, стороны руководствуются законодательством РФ.</p>
+
+                <p style="margin-top: 30px; font-style: italic; color: #ffffff !important;">Дата последнего обновления: 26 февраля 2026 г.</p>
+            </div>
+
+            <div style="margin-top: 30px; text-align: center;">
+                <button class="btn btn--primary" onclick="document.getElementById('clientAgreementModal').classList.remove('active'); document.body.style.overflow = '';">Закрыть</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Пользовательское соглашение -->
+    <div class="modal" id="userAgreementModal">
+        <div class="modal__content" style="max-width: 800px; max-height: 80vh; overflow-y: auto; background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%); color: #ffffff !important;">
+            <button class="modal__close" aria-label="Закрыть" style="color: #ffffff;">&times;</button>
+            <h3 class="modal__title" style="color: var(--primary); margin-bottom: 25px;">Пользовательское соглашение</h3>
+
+            <div style="text-align: left; color: #ffffff !important;">
+                <h4 style="color: var(--primary); margin-top: 20px; margin-bottom: 10px;">1. Общие положения</h4>
+                <p style="color: #ffffff !important;">1.1. Настоящее Пользовательское соглашение (далее — Соглашение) регулирует отношения между Индивидуальным предпринимателем Ивановым И.И. (далее — Оператор, Администрация) и любым лицом (далее — Пользователь), использующим Сайт https://dezon.ru (далее — Сайт).</p>
+                <p style="color: #ffffff !important;">1.2. Настоящее Соглашение является официальным документом и публикуется в открытом доступе на Сайте. Использование Сайта означает полное и безоговорочное согласие Пользователя с условиями настоящего Соглашения.</p>
+                <p style="color: #ffffff !important;">1.3. Администрация вправе в любое время в одностороннем порядке изменять условия настоящего Соглашения. Изменения вступают в силу с момента публикации новой редакции Соглашения на Сайте.</p>
+
+                <h4 style="color: var(--primary); margin-top: 20px; margin-bottom: 10px;">2. Предмет соглашения</h4>
+                <p style="color: #ffffff !important;">2.1. Предметом настоящего Соглашения является предоставление Пользователю доступа к информации, калькуляторам, формам обратной связи и иному функционалу Сайта.</p>
+                <p style="color: #ffffff !important;">2.2. Сайт предоставляет Пользователю следующие виды сервисов: просмотр информации об услугах и ценах; расчет предварительной стоимости услуг через онлайн-калькулятор; направление заявок на обратный звонок, консультацию, заказ услуг; просмотр статей и памяток; оставление отзывов.</p>
+
+                <h4 style="color: var(--primary); margin-top: 20px; margin-bottom: 10px;">3. Права и обязанности сторон</h4>
+                <p style="color: #ffffff !important;">3.1. Пользователь обязуется:</p>
+                <ul style="list-style-type: decimal; padding-left: 30px; margin-bottom: 15px;">
+                    <li style="color: #ffffff !important;">Не совершать действий, направленных на нарушение нормальной работы Сайта;</li>
+                    <li style="color: #ffffff !important;">Не предпринимать попыток несанкционированного доступа к управлению Сайтом;</li>
+                    <li style="color: #ffffff !important;">Не распространять спам, вирусы, вредоносное программное обеспечение;</li>
+                    <li style="color: #ffffff !important;">Предоставлять достоверную информацию при заполнении форм обратной связи;</li>
+                    <li style="color: #ffffff !important;">Соблюдать права интеллектуальной собственности Администрации.</li>
+                </ul>
+                <p style="color: #ffffff !important;">3.2. Пользователь имеет право:</p>
+                <ul style="list-style-type: decimal; padding-left: 30px; margin-bottom: 15px;">
+                    <li style="color: #ffffff !important;">Использовать функционал Сайта в личных некоммерческих целях;</li>
+                    <li style="color: #ffffff !important;">Направлять заявки и запросы через формы Сайта;</li>
+                    <li style="color: #ffffff !important;">Получать информацию о деятельности Исполнителя.</li>
+                </ul>
+                <p style="color: #ffffff !important;">3.3. Администрация имеет право:</p>
+                <ul style="list-style-type: decimal; padding-left: 30px; margin-bottom: 15px;">
+                    <li style="color: #ffffff !important;">Изменять условия настоящего Соглашения в одностороннем порядке;</li>
+                    <li style="color: #ffffff !important;">Ограничивать доступ к Сайту в случае нарушения Пользователем условий Соглашения;</li>
+                    <li style="color: #ffffff !important;">Проводить профилактические работы с временным приостановлением работы Сайта.</li>
+                </ul>
+
+                <h4 style="color: var(--primary); margin-top: 20px; margin-bottom: 10px;">4. Интеллектуальная собственность</h4>
+                <p style="color: #ffffff !important;">4.1. Все объекты, размещенные на Сайте (логотип, дизайн, тексты, графические изображения, иллюстрации, фото- и видеоматериалы), являются объектами интеллектуальной собственности Администрации.</p>
+                <p style="color: #ffffff !important;">4.2. Любое использование объектов интеллектуальной собственности без письменного разрешения правообладателя является нарушением и преследуется по закону.</p>
+
+                <h4 style="color: var(--primary); margin-top: 20px; margin-bottom: 10px;">5. Ответственность и ограничения</h4>
+                <p style="color: #ffffff !important;">5.1. Сайт предоставляется на условиях «как есть». Администрация не гарантирует, что Сайт не содержит ошибок, работает непрерывно и безотказно.</p>
+                <p style="color: #ffffff !important;">5.2. Администрация не несет ответственности за возможные убытки, связанные с использованием или невозможностью использования Сайта.</p>
+                <p style="color: #ffffff !important;">5.3. Администрация не несет ответственности за содержание и достоверность информации, предоставленной Пользователем.</p>
+                <p style="color: #ffffff !important;">5.4. Калькулятор на Сайте является предварительным и не гарантирует точную стоимость услуг. Окончательная стоимость определяется специалистом после осмотра объекта.</p>
+
+                <h4 style="color: var(--primary); margin-top: 20px; margin-bottom: 10px;">6. Ссылки на сторонние ресурсы</h4>
+                <p style="color: #ffffff !important;">6.1. На Сайте могут содержаться ссылки на сторонние интернет-ресурсы. Администрация не несет ответственности за информацию, размещенную на таких ресурсах, и не гарантирует их безопасность.</p>
+
+                <h4 style="color: var(--primary); margin-top: 20px; margin-bottom: 10px;">7. Заключительные положения</h4>
+                <p style="color: #ffffff !important;">7.1. В случае признания судом какого-либо положения настоящего Соглашения недействительным, остальные положения продолжают действовать.</p>
+                <p style="color: #ffffff !important;">7.2. Бездействие Администрации в случае нарушения Пользователем положений Соглашения не лишает Администрацию права предпринять соответствующие действия в защиту своих интересов впоследствии.</p>
+
+                <p style="margin-top: 30px; font-style: italic; color: #ffffff !important;">Дата последнего обновления: 26 февраля 2026 г.</p>
+            </div>
+
+            <div style="margin-top: 30px; text-align: center;">
+                <button class="btn btn--primary" onclick="document.getElementById('userAgreementModal').classList.remove('active'); document.body.style.overflow = '';">Закрыть</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно для согласия на обработку персональных данных -->
+    <div class="modal" id="consentModal">
+        <div class="modal__content" style="max-width: 800px; max-height: 80vh; overflow-y: auto; background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%); color: #ffffff !important;">
+            <button class="modal__close" aria-label="Закрыть" style="color: #ffffff;">&times;</button>
+            <h3 class="modal__title" style="color: var(--primary); margin-bottom: 25px;">Согласие на обработку персональных данных</h3>
+
+            <div style="text-align: left; color: #ffffff !important;">
+                <p style="color: #ffffff !important;">Настоящим я, действуя своей волей и в своем интересе, при использовании сайта https://dezon.ru (далее — Сайт) и заполнении форм обратной связи, даю свое согласие Индивидуальному предпринимателю Иванову И.И. (ОГРНИП 123456789012345) на обработку моих персональных данных, а именно: фамилии, имени, отчества, номера контактного телефона, адреса электронной почты, адреса местонахождения объекта.</p>
+                <p style="color: #ffffff !important;">Обработка персональных данных включает в себя сбор, запись, систематизацию, накопление, хранение, уточнение (обновление, изменение), извлечение, использование, передачу (предоставление доступа), обезличивание, блокирование, удаление, уничтожение персональных данных.</p>
+                <p style="color: #ffffff !important;">Цель обработки персональных данных: идентификация Пользователя в рамках договоров оказания услуг; связь с Пользователем, включая направление уведомлений, запросов и информации, касающихся использования Сайта, оказания услуг; обработка заявок и запросов Пользователя; улучшение качества работы Сайта; защита прав и законных интересов Оператора и третьих лиц.</p>
+                <p style="color: #ffffff !important;">Настоящее согласие действует бессрочно до момента его отзыва путем направления письменного заявления на адрес электронной почты prokudinvladislav9@gmail.com или почтовый адрес: г. Алтайская, ул. Алтайская, д. 10.</p>
+                <p style="color: #ffffff !important;">Я ознакомлен(а) с Политикой конфиденциальности и Пользовательским соглашением, понимаю свои права и обязанности, связанные с обработкой персональных данных.</p>
+
+                <p style="margin-top: 30px; font-style: italic; color: #ffffff !important;">Дата последнего обновления: 26 февраля 2026 г.</p>
+            </div>
+
+            <div style="margin-top: 30px; text-align: center;">
+                <button class="btn btn--primary" onclick="document.getElementById('consentModal').classList.remove('active'); document.body.style.overflow = '';">Закрыть</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Подключение JavaScript -->
+    <script src="js/main.js"></script>
+    <script src="js/forms.js"></script>
+    <script src="js/calculator.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/web-background.js"></script>
+    <script src="js/slideshow.js"></script>
+    <script src="js/reviews.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Инициализация звезд рейтинга для формы отзыва
+            const stars = document.querySelectorAll('.star');
+            const ratingValue = document.getElementById('ratingValue');
+
+            if (stars.length > 0) {
+                stars.forEach(star => {
+                    star.addEventListener('click', function() {
+                        const value = this.getAttribute('data-value');
+                        ratingValue.value = value;
+
+                        stars.forEach(s => {
+                            if (s.getAttribute('data-value') <= value) {
+                                s.classList.add('selected');
+                                s.style.color = '#ff9800';
+                            } else {
+                                s.classList.remove('selected');
+                                s.style.color = '#ddd';
+                            }
+                        });
+                    });
+                });
+
+                stars.forEach(s => {
+                    if (s.getAttribute('data-value') <= ratingValue.value) {
+                        s.classList.add('selected');
+                        s.style.color = '#ff9800';
+                    } else {
+                        s.classList.remove('selected');
+                        s.style.color = '#ddd';
+                    }
+                });
+            }
+
+            // Кнопка для открытия модального окна отзыва
+            const addReviewBtn = document.getElementById('addReviewBtn');
+            if (addReviewBtn) {
+                addReviewBtn.addEventListener('click', function() {
+                    if (window.DEZ && window.DEZ.closeAllModals) {
+                        window.DEZ.closeAllModals();
+                    }
+                    const reviewModal = document.getElementById('reviewModal');
+                    if (reviewModal) {
+                        reviewModal.classList.add('active');
+                        document.body.style.overflow = 'hidden';
+                    }
+                });
+            }
+
+            // Обработка формы отзыва
+            const reviewForm = document.getElementById('reviewForm');
+            if (reviewForm) {
+                reviewForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+
+                    const formData = new FormData(this);
+                    const data = {};
+                    formData.forEach((value, key) => {
+                        data[key] = value;
+                    });
+
+                    console.log('Отзыв отправлен:', data);
+
+                    if (window.DEZ && window.DEZ.showNotification) {
+                        window.DEZ.showNotification('Спасибо за ваш отзыв! Он будет опубликован после модерации.', 'success');
+                    } else {
+                        alert('Спасибо за ваш отзыв! Он будет опубликован после модерации.');
+                    }
+
+                    if (window.DEZ && window.DEZ.closeAllModals) {
+                        window.DEZ.closeAllModals();
+                    }
+
+                    this.reset();
+
+                    stars.forEach(s => {
+                        s.classList.remove('selected');
+                        s.style.color = '#ddd';
+                    });
+                    stars[4].classList.add('selected');
+                    stars[4].style.color = '#ff9800';
+                    ratingValue.value = '5';
+                });
+            }
+
+            // ===== ОТКРЫТИЕ МОДАЛЬНЫХ ОКОН СОГЛАШЕНИЙ =====
+            const privacyPolicyLink = document.getElementById('privacyPolicyLink');
+            if (privacyPolicyLink) {
+                privacyPolicyLink.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const privacyModal = document.getElementById('privacyPolicyModal');
+                    if (privacyModal) {
+                        if (window.DEZ && window.DEZ.closeAllModals) window.DEZ.closeAllModals();
+                        privacyModal.classList.add('active');
+                        document.body.style.overflow = 'hidden';
+                    }
+                });
+            }
+
+            const clientAgreementLink = document.getElementById('clientAgreementLink');
+            if (clientAgreementLink) {
+                clientAgreementLink.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const clientModal = document.getElementById('clientAgreementModal');
+                    if (clientModal) {
+                        if (window.DEZ && window.DEZ.closeAllModals) window.DEZ.closeAllModals();
+                        clientModal.classList.add('active');
+                        document.body.style.overflow = 'hidden';
+                    }
+                });
+            }
+
+            const userAgreementLink = document.getElementById('userAgreementLink');
+            if (userAgreementLink) {
+                userAgreementLink.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const userModal = document.getElementById('userAgreementModal');
+                    if (userModal) {
+                        if (window.DEZ && window.DEZ.closeAllModals) window.DEZ.closeAllModals();
+                        userModal.classList.add('active');
+                        document.body.style.overflow = 'hidden';
+                    }
+                });
+            }
+
+            // Открытие модального окна согласия на обработку персональных данных
+            const consentLinks = document.querySelectorAll('[data-modal="consent"]');
+            consentLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const consentModal = document.getElementById('consentModal');
+                    if (consentModal) {
+                        if (window.DEZ && window.DEZ.closeAllModals) window.DEZ.closeAllModals();
+                        consentModal.classList.add('active');
+                        document.body.style.overflow = 'hidden';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
